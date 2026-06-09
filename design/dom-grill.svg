@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1370" height="964" viewBox="0 0 1370 964" font-family="Inter, sans-serif">
+<rect x="0" y="0" width="1370" height="964" fill="#e7e5e4"/>
+<text x="50" y="56" font-size="16" font-weight="700" fill="#292524" text-anchor="start">1 · Estoque</text>
+<rect x="50" y="80" width="390" height="844" rx="24" fill="#f5f5f4"/>
+<rect x="50" y="80" width="390" height="64" fill="#ea580c"/>
+<text x="66" y="110" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">🔥 Dom Grill</text>
+<text x="66" y="129" font-size="11" font-weight="400" fill="#fed7aa" text-anchor="start">Estoque &amp; cardápio do dia · Taquari/RS</text>
+<rect x="50" y="144" width="390" height="50" fill="#fef2f2"/>
+<text x="66" y="164" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">⚠️ 4 insumo(s) vencendo em até 3 dias:</text>
+<text x="66" y="181" font-size="11" font-weight="400" fill="#ef4444" text-anchor="start">Filé de tilápia (vence amanhã) · Peito de frango (2 d) · Alface (2 d) · Tomate (3 d)</text>
+<text x="66" y="230" font-size="20" font-weight="700" fill="#292524" text-anchor="start">Estoque</text>
+<rect x="294" y="204" width="130" height="36" rx="8" fill="#ea580c"/>
+<text x="359.0" y="225" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">+ Novo insumo</text>
+<rect x="66" y="254" width="63" height="28" rx="14" fill="#292524"/>
+<text x="97.5" y="272" font-size="12" font-weight="400" fill="#ffffff" text-anchor="middle">Todos</text>
+<rect x="137" y="254" width="84" height="28" rx="14" fill="#ffffff"/>
+<text x="179.0" y="272" font-size="12" font-weight="400" fill="#292524" text-anchor="middle">Proteína</text>
+<rect x="229" y="254" width="112" height="28" rx="14" fill="#ffffff"/>
+<text x="285.0" y="272" font-size="12" font-weight="400" fill="#292524" text-anchor="middle">Estoque Seco</text>
+<rect x="349" y="254" width="91" height="28" rx="14" fill="#ffffff"/>
+<text x="394.5" y="272" font-size="12" font-weight="400" fill="#292524" text-anchor="middle">Perecível</text>
+<rect x="66" y="298" width="358" height="56" rx="12" fill="#ffffff"/>
+<circle cx="86.0" cy="326.0" r="6.0" fill="#ef4444"/>
+<text x="102" y="324" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Filé de tilápia</text>
+<text x="102" y="341" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Proteína · 3 kg</text>
+<text x="408" y="321" font-size="11" font-weight="700" fill="#ef4444" text-anchor="end">vence amanhã</text>
+<text x="408" y="341" font-size="11" font-weight="400" fill="#a8a29e" text-anchor="end">remover</text>
+<rect x="66" y="362" width="358" height="56" rx="12" fill="#ffffff"/>
+<circle cx="86.0" cy="390.0" r="6.0" fill="#ef4444"/>
+<text x="102" y="388" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Peito de frango</text>
+<text x="102" y="405" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Proteína · 8 kg</text>
+<text x="408" y="385" font-size="11" font-weight="700" fill="#ef4444" text-anchor="end">vence em 2 d</text>
+<text x="408" y="405" font-size="11" font-weight="400" fill="#a8a29e" text-anchor="end">remover</text>
+<rect x="66" y="426" width="358" height="56" rx="12" fill="#ffffff"/>
+<circle cx="86.0" cy="454.0" r="6.0" fill="#facc15"/>
+<text x="102" y="452" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Carne moída</text>
+<text x="102" y="469" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Proteína · 5 kg</text>
+<text x="408" y="449" font-size="11" font-weight="700" fill="#facc15" text-anchor="end">vence em 4 d</text>
+<text x="408" y="469" font-size="11" font-weight="400" fill="#a8a29e" text-anchor="end">remover</text>
+<rect x="66" y="490" width="358" height="56" rx="12" fill="#ffffff"/>
+<circle cx="86.0" cy="518.0" r="6.0" fill="#22c55e"/>
+<text x="102" y="516" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Arroz branco</text>
+<text x="102" y="533" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Estoque Seco · 20 kg</text>
+<text x="408" y="513" font-size="11" font-weight="700" fill="#22c55e" text-anchor="end">vence em 120 d</text>
+<text x="408" y="533" font-size="11" font-weight="400" fill="#a8a29e" text-anchor="end">remover</text>
+<rect x="66" y="554" width="358" height="56" rx="12" fill="#ffffff"/>
+<circle cx="86.0" cy="582.0" r="6.0" fill="#22c55e"/>
+<text x="102" y="580" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Batata</text>
+<text x="102" y="597" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Perecível · 10 kg</text>
+<text x="408" y="577" font-size="11" font-weight="700" fill="#22c55e" text-anchor="end">vence em 6 d</text>
+<text x="408" y="597" font-size="11" font-weight="400" fill="#a8a29e" text-anchor="end">remover</text>
+<rect x="50" y="860" width="390" height="64" fill="#ffffff"/>
+<rect x="50" y="860" width="390" height="1" fill="#e7e5e4"/>
+<text x="115.0" y="890" font-size="20" font-weight="400" fill="#292524" text-anchor="middle">📦</text>
+<text x="115.0" y="909" font-size="11" font-weight="700" fill="#ea580c" text-anchor="middle">Estoque</text>
+<text x="245.0" y="890" font-size="20" font-weight="400" fill="#292524" text-anchor="middle">🍽️</text>
+<text x="245.0" y="909" font-size="11" font-weight="400" fill="#78716c" text-anchor="middle">Hoje</text>
+<text x="375.0" y="890" font-size="20" font-weight="400" fill="#292524" text-anchor="middle">📖</text>
+<text x="375.0" y="909" font-size="11" font-weight="400" fill="#78716c" text-anchor="middle">Receitas</text>
+<text x="490" y="56" font-size="16" font-weight="700" fill="#292524" text-anchor="start">2 · Sugestão do dia</text>
+<rect x="490" y="80" width="390" height="844" rx="24" fill="#f5f5f4"/>
+<rect x="490" y="80" width="390" height="64" fill="#ea580c"/>
+<text x="506" y="110" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">🔥 Dom Grill</text>
+<text x="506" y="129" font-size="11" font-weight="400" fill="#fed7aa" text-anchor="start">Estoque &amp; cardápio do dia · Taquari/RS</text>
+<rect x="490" y="144" width="390" height="50" fill="#fef2f2"/>
+<text x="506" y="164" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="start">⚠️ 4 insumo(s) vencendo em até 3 dias:</text>
+<text x="506" y="181" font-size="11" font-weight="400" fill="#ef4444" text-anchor="start">Filé de tilápia (vence amanhã) · Peito de frango (2 d) · Alface (2 d) · Tomate (3 d)</text>
+<text x="506" y="230" font-size="20" font-weight="700" fill="#292524" text-anchor="start">Sugestão do dia</text>
+<rect x="506" y="250" width="358" height="64" rx="18" fill="#ea580c"/>
+<text x="685.0" y="288" font-size="18" font-weight="700" fill="#ffffff" text-anchor="middle">🍽️  O que servir hoje?</text>
+<text x="506" y="342" font-size="12" font-weight="400" fill="#78716c" text-anchor="start">Não repetir pratos dos últimos  5  dias</text>
+<text x="506" y="374" font-size="12" font-weight="400" fill="#78716c" text-anchor="start">5 prato(s) possível(is), do mais urgente ao menos:</text>
+<rect x="506" y="390" width="358" height="92" rx="12" fill="#ffffff"/>
+<text x="520" y="416" font-size="14" font-weight="700" fill="#292524" text-anchor="start">⭐ Tilápia grelhada com arroz</text>
+<text x="520" y="435" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Mais perto de vencer: amanhã</text>
+<rect x="746" y="402" width="104" height="30" rx="8" fill="#16a34a"/>
+<text x="798.0" y="420" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Marcar servido</text>
+<rect x="520" y="448" width="150" height="22" rx="4" fill="#f5f5f4"/>
+<text x="595.0" y="462" font-size="10" font-weight="400" fill="#78716c" text-anchor="middle">Filé de tilápia (250 g)</text>
+<rect x="676" y="448" width="90" height="22" rx="4" fill="#f5f5f4"/>
+<text x="721.0" y="462" font-size="10" font-weight="400" fill="#78716c" text-anchor="middle">Arroz (200 g)</text>
+<rect x="506" y="490" width="358" height="92" rx="12" fill="#ffffff"/>
+<text x="520" y="516" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Frango grelhado com arroz e feijão</text>
+<text x="520" y="535" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Mais perto de vencer: 2 d</text>
+<rect x="746" y="502" width="104" height="30" rx="8" fill="#16a34a"/>
+<text x="798.0" y="520" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Marcar servido</text>
+<rect x="520" y="548" width="102" height="22" rx="4" fill="#f5f5f4"/>
+<text x="571.0" y="562" font-size="10" font-weight="400" fill="#78716c" text-anchor="middle">Frango (0.3 kg)</text>
+<rect x="628" y="548" width="90" height="22" rx="4" fill="#f5f5f4"/>
+<text x="673.0" y="562" font-size="10" font-weight="400" fill="#78716c" text-anchor="middle">Arroz (200 g)</text>
+<rect x="724" y="548" width="96" height="22" rx="4" fill="#f5f5f4"/>
+<text x="772.0" y="562" font-size="10" font-weight="400" fill="#78716c" text-anchor="middle">Feijão (150 g)</text>
+<rect x="506" y="590" width="358" height="92" rx="12" fill="#ffffff"/>
+<text x="520" y="616" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Macarrão à bolonhesa</text>
+<text x="520" y="635" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Mais perto de vencer: 3 d</text>
+<rect x="746" y="602" width="104" height="30" rx="8" fill="#16a34a"/>
+<text x="798.0" y="620" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">Marcar servido</text>
+<rect x="520" y="648" width="108" height="22" rx="4" fill="#f5f5f4"/>
+<text x="574.0" y="662" font-size="10" font-weight="400" fill="#78716c" text-anchor="middle">Macarrão (150 g)</text>
+<rect x="634" y="648" width="96" height="22" rx="4" fill="#f5f5f4"/>
+<text x="682.0" y="662" font-size="10" font-weight="400" fill="#78716c" text-anchor="middle">Carne (0.2 kg)</text>
+<rect x="736" y="648" width="96" height="22" rx="4" fill="#f5f5f4"/>
+<text x="784.0" y="662" font-size="10" font-weight="400" fill="#78716c" text-anchor="middle">Tomate (100 g)</text>
+<rect x="490" y="860" width="390" height="64" fill="#ffffff"/>
+<rect x="490" y="860" width="390" height="1" fill="#e7e5e4"/>
+<text x="555.0" y="890" font-size="20" font-weight="400" fill="#292524" text-anchor="middle">📦</text>
+<text x="555.0" y="909" font-size="11" font-weight="400" fill="#78716c" text-anchor="middle">Estoque</text>
+<text x="685.0" y="890" font-size="20" font-weight="400" fill="#292524" text-anchor="middle">🍽️</text>
+<text x="685.0" y="909" font-size="11" font-weight="700" fill="#ea580c" text-anchor="middle">Hoje</text>
+<text x="815.0" y="890" font-size="20" font-weight="400" fill="#292524" text-anchor="middle">📖</text>
+<text x="815.0" y="909" font-size="11" font-weight="400" fill="#78716c" text-anchor="middle">Receitas</text>
+<text x="930" y="56" font-size="16" font-weight="700" fill="#292524" text-anchor="start">3 · Receitas &amp; histórico</text>
+<rect x="930" y="80" width="390" height="844" rx="24" fill="#f5f5f4"/>
+<rect x="930" y="80" width="390" height="64" fill="#ea580c"/>
+<text x="946" y="110" font-size="18" font-weight="700" fill="#ffffff" text-anchor="start">🔥 Dom Grill</text>
+<text x="946" y="129" font-size="11" font-weight="400" fill="#fed7aa" text-anchor="start">Estoque &amp; cardápio do dia · Taquari/RS</text>
+<text x="946" y="184" font-size="20" font-weight="700" fill="#292524" text-anchor="start">Receitas</text>
+<rect x="1174" y="158" width="130" height="36" rx="8" fill="#ea580c"/>
+<text x="1239.0" y="179" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">+ Nova receita</text>
+<rect x="946" y="212" width="358" height="60" rx="12" fill="#ffffff"/>
+<text x="960" y="238" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Frango grelhado com arroz e feijão</text>
+<text x="1276" y="235" font-size="11" font-weight="400" fill="#a8a29e" text-anchor="end">remover</text>
+<text x="960" y="257" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Frango (0.3 kg) · Arroz (200 g) · Feijão (150 g)</text>
+<rect x="946" y="280" width="358" height="60" rx="12" fill="#ffffff"/>
+<text x="960" y="306" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Macarrão à bolonhesa</text>
+<text x="1276" y="303" font-size="11" font-weight="400" fill="#a8a29e" text-anchor="end">remover</text>
+<text x="960" y="325" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Macarrão (150 g) · Carne (0.2 kg) · Tomate (100 g)</text>
+<rect x="946" y="348" width="358" height="60" rx="12" fill="#ffffff"/>
+<text x="960" y="374" font-size="14" font-weight="700" fill="#292524" text-anchor="start">Tilápia grelhada com arroz</text>
+<text x="1276" y="371" font-size="11" font-weight="400" fill="#a8a29e" text-anchor="end">remover</text>
+<text x="960" y="393" font-size="11" font-weight="400" fill="#78716c" text-anchor="start">Filé de tilápia (250 g) · Arroz branco (200 g)</text>
+<text x="946" y="448" font-size="20" font-weight="700" fill="#292524" text-anchor="start">Histórico de cardápio</text>
+<rect x="946" y="464" width="358" height="40" rx="12" fill="#ffffff"/>
+<text x="960" y="488" font-size="13" font-weight="400" fill="#292524" text-anchor="start">Strogonoff de carne</text>
+<text x="1290" y="488" font-size="13" font-weight="400" fill="#78716c" text-anchor="end">25/05/2026</text>
+<rect x="946" y="512" width="358" height="40" rx="12" fill="#ffffff"/>
+<text x="960" y="536" font-size="13" font-weight="400" fill="#292524" text-anchor="start">Marmita de linguiça</text>
+<text x="1290" y="536" font-size="13" font-weight="400" fill="#78716c" text-anchor="end">19/05/2026</text>
+<rect x="930" y="860" width="390" height="64" fill="#ffffff"/>
+<rect x="930" y="860" width="390" height="1" fill="#e7e5e4"/>
+<text x="995.0" y="890" font-size="20" font-weight="400" fill="#292524" text-anchor="middle">📦</text>
+<text x="995.0" y="909" font-size="11" font-weight="400" fill="#78716c" text-anchor="middle">Estoque</text>
+<text x="1125.0" y="890" font-size="20" font-weight="400" fill="#292524" text-anchor="middle">🍽️</text>
+<text x="1125.0" y="909" font-size="11" font-weight="400" fill="#78716c" text-anchor="middle">Hoje</text>
+<text x="1255.0" y="890" font-size="20" font-weight="400" fill="#292524" text-anchor="middle">📖</text>
+<text x="1255.0" y="909" font-size="11" font-weight="700" fill="#ea580c" text-anchor="middle">Receitas</text>
+</svg>
