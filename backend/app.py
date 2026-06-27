@@ -12,6 +12,8 @@ from flask import Flask, jsonify, send_from_directory
 
 import db
 from helpers import dias_ate_validade, status_validade
+from repositories import DesperdicioRepositorio, InsumosRepositorio, ListaCompras
+from routes.desperdicio import bp as desperdicio_bp
 from routes.historico import bp as historico_bp
 from routes.insumos import bp as insumos_bp
 from routes.receitas import bp as receitas_bp
@@ -26,17 +28,59 @@ app.register_blueprint(insumos_bp, url_prefix="/api/insumos")
 app.register_blueprint(receitas_bp, url_prefix="/api/receitas")
 app.register_blueprint(historico_bp, url_prefix="/api/historico")
 app.register_blueprint(sugestao_bp, url_prefix="/api/sugestao")
+app.register_blueprint(desperdicio_bp, url_prefix="/api/desperdicio")
+
+
+# Dashboard: resumo do estoque, top pratos e valor total.
+@app.get("/api/dashboard")
+def dashboard():
+    insumos = InsumosRepositorio().listar()
+    resumo = {"total": len(insumos), "ok": 0, "atencao": 0, "critico": 0}
+    valor = 0.0
+    estoque_baixo = 0
+    for i in insumos:
+        if i.status == "verde":
+            resumo["ok"] += 1
+        elif i.status == "amarelo":
+            resumo["atencao"] += 1
+        else:
+            resumo["critico"] += 1
+        if i.abaixo_minimo:
+            estoque_baixo += 1
+        valor += i.quantidade * i.preco_unitario
+
+    rows = db.conn.execute(
+        """SELECT r.nome, COUNT(*) AS vezes
+             FROM historico_cardapio h
+             JOIN receitas r ON r.id = h.receita_id
+            GROUP BY h.receita_id
+            ORDER BY vezes DESC
+            LIMIT 5"""
+    ).fetchall()
+
+    return jsonify({
+        "estoque": resumo,
+        "estoque_baixo": estoque_baixo,
+        "pratos_mais_servidos": [{"nome": r["nome"], "vezes": r["vezes"]} for r in rows],
+        "valor_estoque": round(valor, 2),
+        "desperdicio_total": DesperdicioRepositorio().total_valor(),
+    })
+
+
+# Lista de compras: o que falta para fazer todas as receitas pelo menos uma vez.
+@app.get("/api/compras")
+def compras():
+    itens = ListaCompras().calcular()
+    total = round(sum(i["custo_estimado"] for i in itens), 2)
+    return jsonify({"itens": itens, "total_estimado": total})
 
 
 # F5 — alertas: insumos vencendo em até 3 dias (inclui vencidos), do mais urgente.
 @app.get("/api/alertas")
 def alertas():
-    insumos = db.conn.execute("SELECT * FROM insumos ORDER BY validade ASC").fetchall()
-    resultado = [
-        {**i, "dias_validade": dias_ate_validade(i["validade"]), "status": status_validade(i["validade"])}
-        for i in insumos
-    ]
-    resultado = [i for i in resultado if i["dias_validade"] <= 3]
+    repo = InsumosRepositorio()
+    insumos = repo.listar()
+    resultado = [i.to_dict() for i in insumos if i.dias_validade <= 3]
     resultado.sort(key=lambda i: i["dias_validade"])
     return jsonify(resultado)
 

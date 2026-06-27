@@ -1,43 +1,28 @@
 """
 Rotas de insumos (estoque) — CRUD.
-Cada insumo retornado já vem com `dias_validade` e `status` (semáforo).
+Utiliza InsumosRepositorio para todas as operações de banco.
 """
 
 from flask import Blueprint, jsonify, request
 
-import db
-from helpers import UNIDADES, dias_ate_validade, status_validade
+from helpers import UNIDADES
+from repositories import InsumosRepositorio
 
 bp = Blueprint("insumos", __name__)
+_repo = InsumosRepositorio()
 
 CATEGORIAS = ["Proteína", "Estoque Seco", "Perecível"]
 
 
-def com_status(insumo):
-    """Acrescenta os campos calculados de validade ao insumo."""
-    return {
-        **insumo,
-        "dias_validade": dias_ate_validade(insumo["validade"]),
-        "status": status_validade(insumo["validade"]),
-    }
-
-
 @bp.route("", methods=["GET"], strict_slashes=False)
 def listar():
-    # GET /api/insumos?categoria=Proteína  -> lista (filtro opcional por categoria)
     categoria = request.args.get("categoria")
-    if categoria:
-        linhas = db.conn.execute(
-            "SELECT * FROM insumos WHERE categoria = ? ORDER BY validade ASC", (categoria,)
-        ).fetchall()
-    else:
-        linhas = db.conn.execute("SELECT * FROM insumos ORDER BY validade ASC").fetchall()
-    return jsonify([com_status(l) for l in linhas])
+    insumos = _repo.listar(categoria=categoria)
+    return jsonify([i.to_dict() for i in insumos])
 
 
 @bp.route("", methods=["POST"], strict_slashes=False)
 def criar():
-    # POST /api/insumos  -> cadastra novo insumo
     body = request.get_json(silent=True) or {}
     nome = body.get("nome")
     categoria = body.get("categoria")
@@ -57,52 +42,30 @@ def criar():
     except (TypeError, ValueError):
         qtd = 0
 
-    cur = db.conn.execute(
-        """INSERT INTO insumos (nome, categoria, quantidade, unidade, validade)
-           VALUES (?, ?, ?, ?, ?)""",
-        (nome, categoria, qtd, unidade or "un", validade),
-    )
-    db.conn.commit()
+    try:
+        preco = float(body.get("preco_unitario") or 0)
+    except (TypeError, ValueError):
+        preco = 0.0
+    try:
+        minimo = float(body.get("estoque_minimo") or 0)
+    except (TypeError, ValueError):
+        minimo = 0.0
 
-    novo = db.conn.execute("SELECT * FROM insumos WHERE id = ?", (cur.lastrowid,)).fetchone()
-    return jsonify(com_status(novo)), 201
+    novo = _repo.criar(nome, categoria, qtd, unidade or "un", validade, preco, minimo)
+    return jsonify(novo.to_dict()), 201
 
 
 @bp.route("/<int:insumo_id>", methods=["PUT"], strict_slashes=False)
 def editar(insumo_id):
-    # PUT /api/insumos/:id  -> edita (usado, por ex., para corrigir quantidade)
     body = request.get_json(silent=True) or {}
-    atual = db.conn.execute("SELECT * FROM insumos WHERE id = ?", (insumo_id,)).fetchone()
-    if not atual:
+    atualizado = _repo.atualizar(insumo_id, body)
+    if not atualizado:
         return jsonify({"erro": "Insumo não encontrado."}), 404
-
-    def coalesce(valor, padrao):
-        return valor if valor is not None else padrao
-
-    db.conn.execute(
-        """UPDATE insumos
-              SET nome = ?, categoria = ?, quantidade = ?, unidade = ?, validade = ?
-            WHERE id = ?""",
-        (
-            coalesce(body.get("nome"), atual["nome"]),
-            coalesce(body.get("categoria"), atual["categoria"]),
-            coalesce(body.get("quantidade"), atual["quantidade"]),
-            coalesce(body.get("unidade"), atual["unidade"]),
-            coalesce(body.get("validade"), atual["validade"]),
-            insumo_id,
-        ),
-    )
-    db.conn.commit()
-
-    atualizado = db.conn.execute("SELECT * FROM insumos WHERE id = ?", (insumo_id,)).fetchone()
-    return jsonify(com_status(atualizado))
+    return jsonify(atualizado.to_dict())
 
 
 @bp.route("/<int:insumo_id>", methods=["DELETE"], strict_slashes=False)
 def remover(insumo_id):
-    # DELETE /api/insumos/:id
-    cur = db.conn.execute("DELETE FROM insumos WHERE id = ?", (insumo_id,))
-    db.conn.commit()
-    if cur.rowcount == 0:
+    if not _repo.remover(insumo_id):
         return jsonify({"erro": "Insumo não encontrado."}), 404
     return "", 204

@@ -1,104 +1,80 @@
 """
 Rotas de receitas (pratos) — CRUD.
-Uma receita carrega sua lista de ingredientes (insumo + quantidade necessária).
+Utiliza ReceitasRepositorio para todas as operações de banco.
 """
 
 from flask import Blueprint, jsonify, request
 
 import db
 from helpers import dimensao_de
+from repositories import ReceitasRepositorio
 
 bp = Blueprint("receitas", __name__)
-
-
-def ingredientes_da_receita(receita_id):
-    """Busca os ingredientes de uma receita, já com o nome do insumo."""
-    return db.conn.execute(
-        """SELECT ir.id,
-                  ir.insumo_id,
-                  i.nome      AS insumo_nome,
-                  i.unidade   AS unidade_estoque,
-                  ir.unidade  AS unidade,
-                  ir.quantidade_necessaria
-             FROM ingredientes_receita ir
-             JOIN insumos i ON i.id = ir.insumo_id
-            WHERE ir.receita_id = ?""",
-        (receita_id,),
-    ).fetchall()
-
-
-def receita_completa(receita):
-    """Monta a receita completa (com ingredientes)."""
-    return {**receita, "ingredientes": ingredientes_da_receita(receita["id"])}
+_repo = ReceitasRepositorio()
 
 
 @bp.route("", methods=["GET"], strict_slashes=False)
 def listar():
-    # GET /api/receitas  -> lista todas as receitas com seus ingredientes
-    receitas = db.conn.execute("SELECT * FROM receitas ORDER BY nome ASC").fetchall()
-    return jsonify([receita_completa(r) for r in receitas])
+    return jsonify([r.to_dict() for r in _repo.listar()])
 
 
-@bp.route("", methods=["POST"], strict_slashes=False)
-def criar():
-    # POST /api/receitas  -> cria uma receita e seus ingredientes
-    # body: { nome, ingredientes: [{ insumo_id, quantidade_necessaria }] }
-    body = request.get_json(silent=True) or {}
-    nome = body.get("nome")
-    ingredientes = body.get("ingredientes")
-
+def _validar(nome, ingredientes):
+    """Valida nome e ingredientes. Retorna mensagem de erro ou None se ok."""
     if not nome:
-        return jsonify({"erro": "nome é obrigatório."}), 400
+        return "nome é obrigatório."
     if not isinstance(ingredientes, list) or len(ingredientes) == 0:
-        return jsonify({"erro": "a receita precisa de ao menos um ingrediente."}), 400
-
-    # Valida cada ingrediente ANTES de inserir: a unidade pedida pela receita
-    # precisa ser da mesma grandeza do insumo (ex.: insumo em kg só aceita mg/g/kg).
+        return "a receita precisa de ao menos um ingrediente."
+    # Cada unidade pedida pela receita precisa ser da mesma grandeza do insumo
+    # (ex.: insumo em kg só aceita mg/g/kg).
     for ing in ingredientes:
         insumo = db.conn.execute(
             "SELECT * FROM insumos WHERE id = ?", (ing.get("insumo_id"),)
         ).fetchone()
         if not insumo:
-            return jsonify({"erro": f"Insumo {ing.get('insumo_id')} não existe."}), 400
+            return f"Insumo {ing.get('insumo_id')} não existe."
         unidade_ing = ing.get("unidade") or insumo["unidade"]
         if dimensao_de(unidade_ing) != dimensao_de(insumo["unidade"]):
             return (
-                jsonify(
-                    {
-                        "erro": f"\"{insumo['nome']}\" está em {insumo['unidade']}; "
-                        f"a receita não pode pedir em {unidade_ing}."
-                    }
-                ),
-                400,
+                f"\"{insumo['nome']}\" está em {insumo['unidade']}; "
+                f"a receita não pode pedir em {unidade_ing}."
             )
+    return None
 
-    cur = db.conn.execute("INSERT INTO receitas (nome) VALUES (?)", (nome,))
-    receita_id = cur.lastrowid
 
-    for ing in ingredientes:
-        insumo = db.conn.execute(
-            "SELECT unidade FROM insumos WHERE id = ?", (ing.get("insumo_id"),)
-        ).fetchone()
-        try:
-            qtd = float(ing.get("quantidade_necessaria"))
-        except (TypeError, ValueError):
-            qtd = 0
-        db.conn.execute(
-            """INSERT INTO ingredientes_receita (receita_id, insumo_id, quantidade_necessaria, unidade)
-               VALUES (?, ?, ?, ?)""",
-            (receita_id, ing.get("insumo_id"), qtd, ing.get("unidade") or insumo["unidade"]),
-        )
-    db.conn.commit()
+@bp.route("", methods=["POST"], strict_slashes=False)
+def criar():
+    body = request.get_json(silent=True) or {}
+    nome = body.get("nome")
+    ingredientes = body.get("ingredientes")
+    preco_venda = body.get("preco_venda") or 0
 
-    receita = db.conn.execute("SELECT * FROM receitas WHERE id = ?", (receita_id,)).fetchone()
-    return jsonify(receita_completa(receita)), 201
+    erro = _validar(nome, ingredientes)
+    if erro:
+        return jsonify({"erro": erro}), 400
+
+    nova = _repo.criar(nome, ingredientes, preco_venda)
+    return jsonify(nova.to_dict()), 201
+
+
+@bp.route("/<int:receita_id>", methods=["PUT"], strict_slashes=False)
+def editar(receita_id):
+    body = request.get_json(silent=True) or {}
+    nome = body.get("nome")
+    ingredientes = body.get("ingredientes")
+    preco_venda = body.get("preco_venda") or 0
+
+    erro = _validar(nome, ingredientes)
+    if erro:
+        return jsonify({"erro": erro}), 400
+
+    atualizada = _repo.atualizar(receita_id, nome, ingredientes, preco_venda)
+    if not atualizada:
+        return jsonify({"erro": "Receita não encontrada."}), 404
+    return jsonify(atualizada.to_dict())
 
 
 @bp.route("/<int:receita_id>", methods=["DELETE"], strict_slashes=False)
 def remover(receita_id):
-    # DELETE /api/receitas/:id  (apaga em cascata os ingredientes e o histórico)
-    cur = db.conn.execute("DELETE FROM receitas WHERE id = ?", (receita_id,))
-    db.conn.commit()
-    if cur.rowcount == 0:
+    if not _repo.remover(receita_id):
         return jsonify({"erro": "Receita não encontrada."}), 404
     return "", 204
